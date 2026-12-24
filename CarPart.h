@@ -41,7 +41,7 @@ bool GetForceLODA(unsigned int CarTypeNameHash)
 
 int __fastcall CarPart_GetModelNameHash(CarPart* carPart, int edx_unused, int a5, int LOD)
 {
-    short CarPartID; // ax
+    WORD CarPartID; // Vanilla zero-extends this 16-bit model-table index.
     CarPartModelTable* _CarPartModelTable; // esi
     char PartType; // al
     CarPartPack* MasterCarPartPack;
@@ -49,12 +49,12 @@ int __fastcall CarPart_GetModelNameHash(CarPart* carPart, int edx_unused, int a5
     int BrandName; // eax
     unsigned int CarTypeNameHash; // eax
 
+    CarPartID = carPart->ModelNameHashTableOffset;
+    if (CarPartID == 0xFFFF) return 0;
+
     CarTypeNameHash = CarPart_GetCarTypeNameHash(carPart);
     LevelOfDetail = GetForceLODA(CarTypeNameHash) ? 0 : LOD;
     MasterCarPartPack = *(CarPartPack**)_MasterCarPartPack;
-
-    CarPartID = carPart->ModelNameHashTableOffset;
-    if (CarPartID == -1) return 0;
 
     _CarPartModelTable = &MasterCarPartPack->ModelTable[CarPartID];
     PartType = carPart->BaseModelNameHashSelector;
